@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taran Kandhola - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a0f, #2d5016);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"><animate attributeName="opacity" values="0.1;0.4;0.1" dur="2s" repeatCount="indefinite"/></circle><circle cx="60" cy="70" r="2.5" fill="rgba(255,255,255,0.1)"><animate attributeName="opacity" values="0.1;0.2;0.1" dur="4s" repeatCount="indefinite"/></circle></svg>');
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            scroll-behavior: smooth;
+        }
+
+        .messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .messages::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.bot {
+            text-align: left;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            max-width: 85%;
+            padding: 18px 24px;
+            border-radius: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .user .message-bubble {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot .message-bubble {
+            background: #f8f9fa;
+            color: #1e3a0f;
+            border: 1px solid #e9ecef;
+            border-bottom-left-radius: 5px;
+        }
+
+        .suggested-questions {
+            padding: 30px;
+            border-top: 1px solid #e9ecef;
+            background: #f8f9fa;
+        }
+
+        .suggested-questions h3 {
+            margin-bottom: 20px;
+            color: #1e3a0f;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .question-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-card:hover {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.25);
+            border-color: transparent;
+        }
+
+        .question-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .question-card .title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .question-card .subtitle {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .input-area {
+            padding: 25px 30px 30px;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .input-field {
+            flex: 1;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            padding: 15px 24px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            resize: none;
+            min-height: 54px;
+            max-height: 120px;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            border-color: #4a7c59;
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 54px;
+            height: 54px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(74, 124, 89, 0.3);
+        }
+
+        .send-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            color: #6c757d;
+            font-style: italic;
+            margin: 15px 30px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #6c757d;
+            border-radius: 50%;
+            animation: typingDots 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typingDots {
+            0%, 80%, 100% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                border-radius: 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .chat-container {
+                height: 450px;
+            }
+
+            .messages {
+                padding: 20px;
+            }
+
+            .message-bubble {
+                max-width: 95%;
+                font-size: 15px;
+            }
+
+            .suggested-questions {
+                padding: 25px 20px;
+            }
+
+            .question-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .question-card {
+                padding: 18px;
+            }
+
+            .question-card .icon {
+                font-size: 2.2em;
+                margin-bottom: 12px;
+            }
+
+            .question-card .title {
+                font-size: 16px;
+            }
+
+            .input-area {
+                padding: 20px;
+            }
+
+            .input-field {
+                padding: 12px 20px;
+                min-height: 48px;
+            }
+
+            .send-button {
+                width: 48px;
+                height: 48px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Taran Kandhola</h1>
+            <p>Digital Analytics & Product Strategy Professional</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="message bot">
+                    <div class="message-bubble">
+                        Hi! I'm Taran's AI assistant. I can tell you about her experience in digital analytics, product strategy, and why she'd be a perfect fit for your team. Choose a topic below or ask me anything!
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span>Taran's assistant is typing</span>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suggested-questions">
+            <h3>💡 Ask me about:</h3>
+            <div class="question-grid">
+                <div class="question-card" onclick="askQuestion('Tell me about her experience and background')">
+                    <span class="icon">👩‍💼</span>
+                    <div class="title">Experience & Background</div>
+                    <div class="subtitle">Her career journey and key achievements</div>
+                </div>
+                <div class="question-card" onclick="askQuestion('What are her technical skills and expertise?')">
+                    <span class="icon">🛠️</span>
+                    <div class="title">Skills & Expertise</div>
+                    <div class="subtitle">Technical capabilities and tools</div>
+                </div>
+                <div class="question-card" onclick="askQuestion('Why would she be a great hire?')">
+                    <span class="icon">⭐</span>
+                    <div class="title">Why Hire Taran?</div>
+                    <div class="subtitle">Her unique value and impact</div>
+                </div>
+                <div class="question-card" onclick="askQuestion('How can I contact her?')">
+                    <span class="icon">📧</span>
+                    <div class="title">Contact Information</div>
+                    <div class="subtitle">Get in touch directly</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-container">
+                <textarea 
+                    class="input-field" 
+                    id="userInput" 
+                    placeholder="Ask me anything about Taran..."
+                    rows="1"
+                ></textarea>
+                <button class="send-button" id="sendButton" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const responses = {
+            "experience|background|career|journey|work|jobs|roles": `Taran's career path shows a fascinating progression through some really impactful organizations. She's currently working as a Digital Products Analyst at the Canadian Olympic Committee, where she gets to dive into analytics during actual Olympic events - imagine the pressure and excitement of tracking fan engagement in real-time when the whole world is watching!
+
+Before that, she spent time at Loblaw Digital working on e-commerce analytics. What's interesting is how she approached the challenge of managing hundreds of product SKUs and turned it into a systematic process that actually reduced out-of-stock issues. That kind of operational thinking really stands out.
+
+Her stint at Interac was particularly valuable because she got exposure to the financial services world, working with multiple major banks simultaneously. That taught her how to navigate complex stakeholder relationships and translate analytics into language that executives actually want to hear.
+
+She also did a project at Canadian Tire focused on improving their online customer experience. The cool thing there was how she identified that search functionality was frustrating customers and used data to actually fix the problem rather than just report on it.
+
+What I find most impressive is how she's consistently delivered measurable improvements everywhere she's worked - usually in the 15-20% range for key metrics. That suggests she doesn't just analyze data, she actually figures out how to use it to make things better.
+
+Each role built on the previous one, giving her this unique combination of sports analytics, e-commerce optimization, financial services complexity, and customer experience expertise. It's pretty rare to find someone with that breadth who can also go deep technically.`,
+
+            "skills|technical|expertise|tools|capabilities|software": `Taran has built up a really solid technical foundation, but what sets her apart is how she applies these tools to solve actual business problems rather than just creating reports.
+
+On the technical side, she's comfortable with the full analytics stack - SQL for database work, Adobe Analytics and Google Analytics for web tracking, PowerBI for dashboards, and advanced Excel for the heavy lifting that always comes up. But the key thing is she knows when to use each tool and how to connect them together to tell a complete story.
+
+What's particularly valuable is her experience with A/B testing and statistical analysis. A lot of people can run tests, but fewer can design them properly and actually interpret the results in a way that leads to better business decisions. Her background shows she can do both.
+
+Her Master's in Digital Experience Innovation from Waterloo is interesting because it's not just traditional analytics - it's about understanding how people actually interact with digital products and using data to improve those experiences. That forward-thinking approach really shows in her work.
+
+The process automation stuff she's done is pretty impressive too. She's not just creating reports - she's building systems that save teams dozens of hours every week while actually improving the quality of insights. That's the kind of thinking that makes analytics teams more strategic and less reactive.
+
+Her undergraduate background in Political Science with Information Systems is actually a great combination - it gave her strong analytical thinking skills plus the technical foundation, but also taught her how to communicate complex ideas clearly. That's probably why she's been successful presenting to C-level executives.
+
+The real value is that she understands both the technical details and the business context. She can dive deep into the data when needed, but she also knows how to zoom out and explain what it all means for the organization's goals.`,
+
+            "hire|value|why|choose|fit|great|perfect|benefits": `What makes Taran special is that she consistently makes organizations better at using data to achieve their goals. That sounds simple, but it's actually pretty rare.
+
+First, she has this track record of delivering real improvements quickly. Not just "interesting insights" but actual business outcomes - reduced complaints, improved efficiency, better customer satisfaction. The 15-20% improvements she's achieved aren't accidents - they show she knows how to identify the right problems to solve and then actually solve them.
+
+Her cross-industry experience is incredibly valuable. She's seen how analytics works in high-pressure sports environments, complex e-commerce operations, regulated financial services, and customer-focused retail. That means she can bring fresh perspectives and proven approaches from different contexts. Most analysts only know one industry well.
+
+She's also proven she can handle both the technical depth and the strategic communication. She can dive into complex SQL queries and statistical models, but she can also present findings to executives in a way that drives action. That combination is surprisingly uncommon - people tend to be strong on one side or the other.
+
+Her Olympic Committee experience is particularly impressive because that's analytics under extreme pressure and visibility. When millions of people are watching and national reputations are at stake, the analytics have to be right and they have to be fast. That's the kind of experience that prepares someone for any business challenge.
+
+She's also shown she can build and improve systems, not just use existing ones. The automation work she's done saves significant time while improving accuracy. That's the kind of strategic thinking that helps analytics teams become more valuable to their organizations.
+
+What really stands out is her ability to adapt quickly to new environments and start contributing immediately. Whether it's sports, retail, fintech, or e-commerce, she figures out what matters most and starts delivering value right away. That's exactly what you want in a senior analytics role where the business context is always evolving.`,
+
+            "contact|reach|email|phone|connect|touch": `The best way to reach Taran is directly via email at **Tkandhola@gmail.com** or by phone at **416-806-0960**.
+
+She's really approachable and genuinely excited about discussing analytics challenges and opportunities. Whether you want to dive into specific technical questions, learn more about her experience with particular tools or industries, or explore how her background might fit with your team's needs, she's always up for a good conversation.
+
+Given her current role at the Canadian Olympic Committee and her track record of delivering quick wins, she's probably most interested in organizations that are serious about using data strategically rather than just checking the analytics box. She's seen what's possible when analytics is done well and is looking for opportunities to have that kind of impact.
+
+If you're dealing with complex multi-platform analytics challenges, trying to scale your data capabilities, or need someone who can translate technical analysis into business strategy, she'd definitely be worth a conversation. Her experience spans enough different contexts that she can probably offer perspectives you haven't considered.`,
+
+            "hello|hi|hey|greetings": "Hello! Nice to meet you. I'm here to help you learn about Taran and why she might be a great fit for your team. She's got this interesting combination of technical analytics skills and real business impact across some pretty diverse industries. What would you like to know about her?",
+
+            "default": "That's a great question! I can tell you about Taran's career journey and the different types of organizations she's worked with, dive into her technical capabilities and how she applies them, explain what makes her particularly valuable as a hire, or share how you can get in touch with her directly. What sounds most interesting to you?"
+        };
+
+        function addMessage(message, isUser = false) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.innerHTML = message;
+            
+            messageDiv.appendChild(bubbleDiv);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+            const messages = document.getElementById('messages');
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function getResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            for (const [keywords, response] of Object.entries(responses)) {
+                if (keywords === 'default') continue;
+                
+                const keywordList = keywords.split('|');
+                if (keywordList.some(keyword => lowerMessage.includes(keyword))) {
+                    return response;
+                }
+            }
+            
+            return responses.default;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, true);
+            input.value = '';
+            input.style.height = 'auto';
+            
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = getResponse(message);
+                addMessage(response);
+            }, 1200 + Math.random() * 800);
+        }
+
+        function askQuestion(question) {
+            const input = document.getElementById('userInput');
+            if (input) {
+                input.value = question;
+                sendMessage();
+            }
+        }
+
+        // Auto-resize textarea
+        document.getElementById('userInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // Enter key to send message
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Disable send button when input is empty
+        document.getElementById('userInput').addEventListener('input', function() {
+            const sendButton = document.getElementById('sendButton');
+            sendButton.disabled = this.value.trim() === '';
+        });
+    </script>
+</body>
+</html>
